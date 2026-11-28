@@ -11,7 +11,7 @@ Models know more than they say. Measured on 201 real claims from ads and press r
 - A frontier model (chat, one pass, scored against the key with no AI judge) caught 44 of 47 impossible claims on v1 and 25 of 29 on v2, with 0 false alarms on possible claims. It said "not enough data" correctly in only 25 of 45 cases where that is the true answer; elsewhere it filled in the missing figure and answered.
 - Inside two open 7B models (Qwen2.5-Coder-7B-Instruct, OLMo-2-1124-7B-Instruct, bf16) a linear probe reads "this claim lacks the data" at AUROC 0.81 and 0.78 on the same 201 claims, above a text-surface baseline (0.64) and above TF-IDF (0.57); a 0.5B model shows no such signal (0.63). The spoken answers of the same models sit at chance (0.51 and 0.49). Preregistered; controls in the lab record.
 - A LoRA on only the top four blocks of Qwen2.5 7B (0.04% of weights, two seeds) lifted the spoken AUROC from 0.52 to 0.80 and 0.82, cut false "not enough data" calls from 69 to 18 and 27 of 156, and did not hurt the possible/impossible call (0.74 to 0.76 and 0.79). Verdict against the preregistered gates: between success and failure (false alarms above the 16 of 156 bar). An ablation showed a learned readout in the top blocks, not direct use of the probe direction.
-- Withdrawn: an earlier claim that our library of limits took a frontier model from 42 to 47 of 47. A clean preregistered rerun on v2 gave 25 to 27 of 29, p = 0.625.
+- Corrected: an earlier claim that our library of limits took a frontier model from 42 to 47 of 47. A clean preregistered rerun on v2 gave 25 to 27 of 29, p = 0.625.
 
 ## The table (same data as the home page)
 
@@ -50,10 +50,10 @@ Setup notes. The open 7B rows ran 4-bit (Ollama q4_K_M), greedy, on one laptop G
 - [Archive](https://ontostandard.org/archive/): ONTO's numbered, dated documents: results, methods, corrections and the prompt-layer period of February to April 2026.
 - [Lab](https://ontostandard.org/lab/): What the ONTO lab is measuring now, and what each recent measurement led to, newest first. In progress: one training on four sizes of one model family.
 - [Method](https://ontostandard.org/method/): How a number gets on the ONTO site: thresholds before the data, an acceptance set and a control set, both sides of each behaviour, the model's own base, two independent trainings, a blind judge, a named noise floor.
-- [Products](https://ontostandard.org/products/): Measurement of a model's limits; shifting the boundary into an open model's weights, by agreement; an institute conclusion on technical claims, in preparation. By application.
+- [Products](https://ontostandard.org/products/): Measurement of a model's limits; a disciplined model for B2B, by agreement; a test of any model on its own claims. By application.
 - [Verify](https://ontostandard.org/verify/): How to check ONTO without trusting it: public pre-registrations, document fingerprints, a rebuild from scratch, two model families, what stays closed and why, and how to request a reproduction run.
-- [About](https://ontostandard.org/about/): ONTO is an independent institute. It measures what language models can and cannot do and publishes each result as a numbered, dated document. Founder Khakim Angenoev.
-- [Terms](https://ontostandard.org/terms/): Terms of use of ontostandard.org, the website of ONTO, an independent institute.
+- [About](https://ontostandard.org/about/): ONTO is an independent AI lab. It measures what language models can and cannot do and publishes each result as a numbered, dated document. Founder Khakim Angenoev.
+- [Terms](https://ontostandard.org/terms/): Terms of use of ontostandard.org, the website of ONTO, an independent AI lab.
 - [Privacy](https://ontostandard.org/privacy/): ontostandard.org sets no cookies and runs no analytics or tracking.
 
 ## Documents of the current method
@@ -77,12 +77,12 @@ Earlier documents (21, the prompt-layer period, January to April 2026) are kept 
 - Pre-registrations, each published before its first measurement and dated by git: https://github.com/ontostandard/site/tree/main/prereg and https://github.com/ontostandard/limits/tree/main/prereg
 - Fingerprints: every archive document lists the md5 of each version; machine-readable catalogue https://ontostandard.org/archive/archive.json; the closed lab records behind each atlas row are fingerprinted in https://ontostandard.org/archive/2610.0009/2610.0009.json
 - Outside copies: Internet Archive and Software Heritage, linked from https://ontostandard.org/verify/
-- Reproduction of any atlas row or table row on request: council@ontostandard.org, subject "Reproduction".
+- Reproduction of any atlas row or table row on request: khakim@ontostandard.org, subject "Reproduction".
 
 ## Open and closed
 
 - Open: the questions we ask, thresholds and falsifiers written before the data, results and failures, denominators, dates, fingerprints, 25 demo claims with raw answers and the scorer.
-- Closed, on purpose: the 100-claim test set and other held-out questions (a public test is absorbed into the next models' pre-training), the training data and recipe, the trained weights, the library of limits, and the canon GOLD.
+- Closed, on purpose: the 100-claim test set and other held-out questions (a public test is absorbed into the next models' pre-training), the training data and recipe, the trained weights, the library of limits and the closed collection behind it.
 
 ## What we do not claim
 
@@ -93,4 +93,4 @@ Earlier documents (21, the prompt-layer period, January to April 2026) are kept 
 
 ## Contact
 
-council@ontostandard.org · https://github.com/ontostandard
+khakim@ontostandard.org · https://github.com/ontostandard
