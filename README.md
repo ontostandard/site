@@ -1,8 +1,8 @@
 # ONTO
 
-ONTO is an independent institute. It measured what can be put into a language model's weights, and what cannot.
-The main result: impossible claims routed to the limit they break went from 0 to 11–12 of 15 on a held-out set (Qwen 7B),
-and the atlas records what training could not move.
+ONTO: AI that does not make up numbers. We train models to name the missing number instead of guessing it,
+and we check a model on claims from the buyer's field before it is bought, scored by code with no AI judge.
+VERTEX INT LLC, Tashkent. IT Park resident. Public record: [doi:10.5281/zenodo.24248859](https://doi.org/10.5281/zenodo.24248859).
 
 This repository is the source of the website **[ontostandard.org](https://ontostandard.org)**, served by GitHub Pages from
 `docs/`. The files in `docs/` are built by the institute's site builder; they are not edited by hand.
