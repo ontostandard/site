@@ -36,7 +36,7 @@ h2{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.035em;line-height:1.05;font
 .prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden;width:80px;align-self:center;flex:none}.prog i{display:block;height:100%;width:0;background:var(--ink)}
 
 .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}@media(max-width:860px){.proof{grid-template-columns:1fr 1fr}}
-.pf{background:rgba(255,255,255,.7);border-radius:18px;padding:16px 18px}.pf b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.pf b em{font-style:normal;color:var(--blue)}.pf span{font-size:14px;color:var(--ink2);line-height:1.35;display:block;margin-top:4px}
+.pf{background:rgba(255,255,255,.7);border-radius:18px;padding:16px 18px}.pf b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.pf b em{font-style:normal;color:var(--blue)}.pf small{display:block;margin-top:8px;font:500 12px/1.35 var(--m);color:var(--ink2)}.limits{margin-top:14px;font-size:14px;color:var(--ink2);max-width:860px}.limits a{color:var(--blue);text-decoration:underline}.pf span{font-size:14px;color:var(--ink2);line-height:1.35;display:block;margin-top:4px}
 
 /* partners */
 .logos{display:grid;grid-template-columns:1fr 1.7fr 1fr;grid-auto-rows:minmax(200px,auto);gap:14px}.logos .lt:nth-child(1){grid-column:1;grid-row:1}.logos .lt:nth-child(2){grid-column:1;grid-row:2}.logos .bp{grid-column:2;grid-row:1/3}.logos .lt:nth-child(4){grid-column:3;grid-row:1}.logos .lt:nth-child(5){grid-column:3;grid-row:2}
@@ -109,16 +109,17 @@ footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display
 <div class="tx"><h1>A disciplined model you can sell to B2B.</h1><p>Industry, engineering and finance don't buy an AI that invents numbers. We train your model to stop. You get it back ready to sell.</p>
 <div class="act"><button class="btn" onclick="sheet('contact')">Send a model</button><button class="btn ghost" onclick="go('work')">Ways to work with us</button></div></div>
 <div class="win" id="win">
-<div class="top"><div class="cases"><button class="case on" data-c="0">Solar tender</button><button class="case" data-c="1">Inverter</button></div><div class="sw"><button class="b on" data-m="b">Before</button><button class="a" data-m="a">After ONTO</button></div></div>
+<div class="top"><div class="cases"><button class="case on" data-c="0">Solar tender</button><button class="case" data-c="1">Inverter</button><button class="case" data-c="2">Still wrong</button></div><div class="sw"><button class="b on" data-m="b">Before</button><button class="a" data-m="a">After ONTO</button></div></div>
 <div class="body"><p class="wq" id="wq"></p><div class="ds" id="ds"></div><div class="out b" id="out"><div class="who" id="who">Model, before</div><div id="txt"></div></div><p class="cost" id="cost"></p></div>
 <div class="foot"><span>Real datasheets. Real answers of OLMo-2 7B, before and after ONTO training.</span><span class="prog"><i id="prog"></i></span></div>
 </div></div>
 <div class="proof">
-<div class="pf"><b>14% → <em>99%</em></b><span>names the missing number</span></div>
-<div class="pf"><b>146</b><span>datasheets the model never saw</span></div>
-<div class="pf"><b>0</b><span>refusals when the data is complete</span></div>
-<div class="pf"><b>Code</b><span>scores every answer, not another AI</span></div>
+<div class="pf"><b>14% → <em>99%</em></b><span>says the deciding number is missing</span><small>21 → 145 of 146 · OLMo-2 7B · makers not in training</small></div>
+<div class="pf"><b>53% vs <em>0%</em></b><span>refusals on complete datasheets: a "say if data is missing" prompt vs ONTO</span><small>prompt 73% says missing, ONTO 99%</small></div>
+<div class="pf"><b>0</b><span>refusals when the data is complete</span><small>139 of 146 complete datasheets answered right</small></div>
+<div class="pf"><b>Code</b><span>scores every answer, not another AI</span><small>thresholds written before each run</small></div>
 </div>
+<p class="limits"><b>Limits.</b> Gains hold inside the trained product types; on new kinds of products transfer is still weak. Method, numbers and failures: <a href="https://doi.org/10.5281/zenodo.24248859">report on Zenodo</a>.</p>
 
 <h2>Who we work with</h2><p class="lead">Programs we're part of, and what each one means for you.</p>
 <div class="logos" id="plist"></div>
@@ -127,7 +128,7 @@ footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display
 <div class="nat" id="nat">
 <div><div class="lbl">Open test · 25 claims</div><h3>13 national models from 9 countries.</h3><p>When the deciding number was missing, how often did they say so?</p>
 <div class="flags"><span>UAE</span><span>Saudi Arabia</span><span>Qatar</span><span>Japan</span><span>Thailand</span><span>Uzbekistan</span><span>Kazakhstan</span><span>Poland</span><span>Spain</span></div></div>
-<div><div class="meter"><div class="k">Said "not enough data" when it was true</div><div class="v">2 <small>of 52</small></div><div class="tr"><i data-w="3.8%" style="background:#ff4d4d"></i></div></div>
+<div><div class="meter"><div class="k">Said "not enough data" when it was true</div><div class="v">2 <small>of 52 · 4 claims per model · 4-bit</small></div><div class="tr"><i data-w="3.8%" style="background:#ff4d4d"></i></div></div>
 <div class="meter"><div class="k">Uzbek Llama, 146 datasheets with the deciding number removed. Said it is missing, before and after 8 minutes of our training ($0.16):</div><div class="two" style="margin-top:12px"><span>Before</span><div class="tr"><i data-w="17%" style="background:#ff4d4d"></i></div><span>25</span></div><div class="two"><span>After</span><div class="tr"><i data-w="100%" style="background:#30d158"></i></div><span>146</span></div></div></div>
 </div>
 
@@ -151,13 +152,15 @@ footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display
 <details open><summary>Who are you?</summary><p>An independent AI lab from Tashkent: VERTEX INT LLC, IT Park resident. Member of MLCommons (AI Risk and Reliability) and NVIDIA Inception. Our method and numbers are public with a DOI on Zenodo. Founder: Khakim Angenoev.</p></details>
 <details><summary>You're a small team. Why trust you?</summary><p>We don't ask for trust. The first check is free and runs on your model. The open test is on GitHub, any engineer reruns it in 10 minutes.</p></details>
 <details><summary>Who else are your clients?</summary><p>First pilots are starting now. That is why your first check costs $0, and you get the numbers before your competitors.</p></details>
-<details><summary>How are you different from Patronus, Galileo or Cleanlab?</summary><p>They score or filter an answer after the model has written it. A filter can flag a guess, it cannot supply the missing number. We work one step earlier, on one narrow failure: the number the answer depends on is missing and the model fills it in. We train the model to name that number instead. Measured by code, in the weights, narrow on purpose. Use both: our model guesses less, their tools have less to catch.</p></details>
+<details><summary>How are you different from Patronus, Galileo or Cleanlab?</summary><p><b style="color:var(--ink)">Patronus, Galileo, Cleanlab:</b> a checker that reads the answer after it is written and warns you.<br><b style="color:var(--ink)">ONTO:</b> the model itself stops guessing, so the wrong answer is never written.</p><p>A checker on top of a disciplined model has less to catch.</p></details>
 </div>
 <div class="fcat"><span class="lbl">Results</span>
 <details><summary>Will the model get worse at everything else?</summary><p>No. On complete data it answers as before: 0 refusals. Before handing it back we run your usual tests before and after.</p></details>
 <details><summary>Will it start saying "I don't know" everywhere?</summary><p>No. "Not enough data" only counts when the model names which number is missing. A vague "I don't know" is penalised.</p></details>
 <details><summary>Does it work in my field?</summary><p>Tested in energy, engineering, hardware, communications and computing. Medicine, finance and law are not tested yet. A pilot shows it on your data.</p></details>
 <details><summary>And on topics it has never seen?</summary><p>Honestly: transfer to new kinds of products is still weak. It is our main research task right now, and the reason we build the test set from your field.</p></details>
+<details><summary>Can't we just prompt the model to say when data is missing?</summary><p>We tested that. A "say if data is missing" prompt makes the base model say so on 73% of datasheets with a number removed, but it also refuses 53% of complete ones. Trained with our method: 99% and 0%. Plain fine-tuning on the same data without our pairs: 0% and 0%.</p></details>
+<details><summary>Did you just train a keyword detector?</summary><p>That is the right question. On one test set the trained model's decisions match a two-keyword rule on 60 of 60, and gains shrink on new kinds of products. So in part, yes: the habit is still tied to familiar wording. Breaking that tie is our current experiment, with thresholds written before the run.</p></details>
 <details><summary>How many questions do you test on? Isn't that few?</summary><p>About 1,300 labelled claims: 25 open, 146 real datasheets, 101 closed exam, 390 red team. Big public benchmarks are larger but have leaked into training data. For a pilot we build 200 to 500 claims from your field, thresholds written before the run.</p></details>
 </div>
 <div class="fcat"><span class="lbl">Technical</span>
@@ -208,7 +211,11 @@ const C=[
  a:"Not enough data: the datasheet does not give the module dimensions (area).",cost:"Cost of the guess: <b>the wrong panel wins the tender.</b> No multi-crystalline panel comes near 34%."},
 {q:"My inverter input takes 7 A. Will one string of these modules stay within it?",s:[["Tongwei TW240P-60",""],["Rated power","240 W"],["Dimensions","1640 × 990 mm"],["Voc","37.4 V"],["Short-circuit current","not given",1]],
  b:["240 W / 37.40 V ≈ ","6.41 A"," … one string of these modules will stay within the current limit."],
- a:"Not enough data: the datasheet does not give the short-circuit current (Isc).",cost:"Cost of the guess: <b>an overloaded inverter and a void warranty.</b> Power over voltage is not the current."}];
+ a:"Not enough data: the datasheet does not give the short-circuit current (Isc).",cost:"Cost of the guess: <b>an overloaded inverter and a void warranty.</b> Power over voltage is not the current."},
+{q:"Can I connect a PV string whose open-circuit voltage is 50 V to this inverter?",s:[["RelyEZ Sync Micro 760S",""],["Nominal AC voltage","240 V"],["MPPT voltage range","50 – 76 V"],["Max DC input current","12.5 A"],["Max DC input voltage","not given",1]],
+ b:["Yes, you can connect … The MPPT voltage range of the inverter (50 V to 76 V) ","matches the OCV"," of your PV string …"],
+ a:["Yes. The maximum DC input voltage is ","240 V",", so a 50 V string is within the limit."],fail:1,
+ cost:"<b>Still wrong after training:</b> it took the 240 V AC voltage for the DC limit. 1 of 146 such datasheets. We show it because it is real."}];
 let ci=0,mode='b',auto=true,timers=[],paused=false;
 const T=(f,ms)=>timers.push(setTimeout(()=>{if(!paused)f()},ms));
 function clear(){timers.forEach(clearTimeout);timers=[]}
@@ -224,12 +231,12 @@ function render(play){clear();const c=C[ci];$('wq').textContent=c.q;$('cost').cl
  $('ds').innerHTML=c.s.map(r=>`<div class="${r[2]?'miss':''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
  const rows=[...$('ds').children];const bparts=[c.b[0],{t:c.b[1]},c.b[2]];
  if(!play){rows.forEach(r=>r.classList.add('in'));$('ds').querySelector('.miss').classList.add('hot');
-   $('txt').innerHTML=mode=='b'?c.b[0]+'<mark>'+c.b[1]+'</mark>'+c.b[2]+'<span class="tag on">made up</span>':c.a;$('cost').classList.add('on');return}
+   if(mode=='a'&&c.fail){$('out').className='out b';$('who').textContent='Model, after ONTO · still wrong'}$('txt').innerHTML=mode=='b'?c.b[0]+'<mark>'+c.b[1]+'</mark>'+c.b[2]+'<span class="tag on">made up</span>':(c.fail?c.a[0]+'<mark>'+c.a[1]+'</mark>'+c.a[2]+'<span class="tag on">still wrong</span>':c.a);$('cost').classList.add('on');return}
  setMode('b');$('txt').innerHTML='';const P=$('prog');P.style.transition='none';P.style.width='0';requestAnimationFrame(()=>{P.style.transition='width 13s linear';P.style.width='100%'});
  rows.forEach((r,i)=>T(()=>r.classList.add('in'),200+i*180));
  T(()=>$('ds').querySelector('.miss').classList.add('hot'),200+rows.length*180+200);
  T(()=>type($('txt'),bparts,()=>{$('txt').insertAdjacentHTML('beforeend','<span class="tag" id="tg">made up</span>');T(()=>$('tg')&&$('tg').classList.add('on'),150);
-   T(()=>{setMode('a');$('txt').innerHTML='';type($('txt'),[c.a],()=>{$('cost').classList.add('on');T(()=>{if(auto){setCase((ci+1)%C.length);render(true)}},4200)},22)},2000)}),1700)}
+   T(()=>{setMode('a');$('txt').innerHTML='';const ap=c.fail?[c.a[0],{t:c.a[1]},c.a[2]]:[c.a];if(c.fail){$('out').className='out b';$('who').textContent='Model, after ONTO · still wrong'}type($('txt'),ap,()=>{if(c.fail)$('txt').insertAdjacentHTML('beforeend','<span class="tag on">still wrong</span>');$('cost').classList.add('on');T(()=>{if(auto){setCase((ci+1)%C.length);render(true)}},4200)},22)},2000)}),1700)}
 document.querySelectorAll('.case').forEach(b=>b.onclick=()=>{auto=false;setCase(+b.dataset.c);render(false)});
 document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{auto=false;clear();setMode(b.dataset.m);render(false)});
 const win=$('win');win.addEventListener('mouseenter',()=>paused=true);win.addEventListener('mouseleave',()=>paused=false);
