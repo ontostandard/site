@@ -86,6 +86,12 @@ footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display
 .bs{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);background:#fff;border-radius:28px 28px 0 0;padding:12px 24px 40px;z-index:41;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.bs.on{transform:translate(-50%,0)}
 .bs .h{width:40px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 20px}.bs h3{font-size:26px;letter-spacing:-.02em;margin:14px 0 8px}.bs p{color:var(--ink2);font-size:17px}.bs a.go{display:block;margin-top:22px;text-align:center;background:var(--ink);color:#fff;padding:15px;border-radius:16px;font-weight:600}
 .pill{font:700 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--green-w);color:var(--green)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.faq{grid-template-columns:1fr}}
+.fcat{background:#fff;border-radius:var(--r);padding:22px 22px 8px;box-shadow:var(--sh)}.fcat .lbl{display:block;margin-bottom:6px}
+.faq details{border-top:1px solid var(--line)}.faq details:first-of-type{border-top:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;font-size:17px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:400;font-size:20px;transition:transform .25s}.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{color:var(--ink2);padding:0 0 16px;font-size:15.5px}
 .dock{display:none}
 @media(max-width:760px){.bar .tabs,.bar .btn{display:none}.bar{justify-content:center;padding:10px 0}.hero{padding-top:10px;gap:20px}.hero h1{font-size:38px}.hero .tx>p{font-size:16px;margin-top:12px}.hero .tx .act{margin-top:18px}.hero .tx .btn.ghost{display:none}.wm{font-size:26px}
 .logos{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.logos .lt:nth-child(n),.logos .bp{grid-column:auto;grid-row:auto}.logos .bp{grid-column:1/-1;min-height:340px}.lt img{height:24px}.lt img.nv{height:46px}
@@ -138,6 +144,33 @@ footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display
 <div class="card"><span class="soon">Lending</span><p class="q">Loan for a solar plant. Payback?</p><p class="g"><s>Guess:</s> 6.1 years, approve.<br><u>Missing:</u> site irradiance data.</p></div>
 <div class="card"><span class="soon">Customs</span><p class="q">Duty on this shipment?</p><p class="g"><s>Guess:</s> net weight 1,200 kg, duty filled in.<br><u>Missing:</u> net weight is not in the declaration.</p></div>
 <div class="card"><span class="soon">Healthcare</span><p class="q">Dose for this patient?</p><p class="g"><s>Guess:</s> a standard adult dose.<br><u>Missing:</u> patient weight and kidney function.</p></div>
+</div>
+<h2>Questions you will ask.</h2><p class="lead">Straight answers, including the uncomfortable ones.</p>
+<div class="faq">
+<div class="fcat"><span class="lbl">Who we are</span>
+<details open><summary>Who are you?</summary><p>An independent AI lab from Tashkent: VERTEX INT LLC, IT Park resident. Member of MLCommons (AI Risk and Reliability) and NVIDIA Inception. Our method and numbers are public with a DOI on Zenodo. Founder: Khakim Angenoev.</p></details>
+<details><summary>You're a small team. Why trust you?</summary><p>We don't ask for trust. The first check is free and runs on your model. The open test is on GitHub, any engineer reruns it in 10 minutes.</p></details>
+<details><summary>Who else are your clients?</summary><p>First pilots are starting now. That is why your first check costs $0, and you get the numbers before your competitors.</p></details>
+<details><summary>How are you different from Patronus, Galileo or Cleanlab?</summary><p>They catch a made-up answer after the model gives it. We train the model not to make it up. The discipline lives in the weights, not in a filter on top.</p></details>
+</div>
+<div class="fcat"><span class="lbl">Results</span>
+<details><summary>Will the model get worse at everything else?</summary><p>No. On complete data it answers as before: 0 refusals. Before handing it back we run your usual tests before and after.</p></details>
+<details><summary>Will it start saying "I don't know" everywhere?</summary><p>No. "Not enough data" only counts when the model names which number is missing. A vague "I don't know" is penalised.</p></details>
+<details><summary>Does it work in my field?</summary><p>Tested in energy, engineering, hardware, communications and computing. Medicine, finance and law are not tested yet. A pilot shows it on your data.</p></details>
+<details><summary>And on topics it has never seen?</summary><p>Honestly: transfer to new kinds of products is still weak. It is our main research task right now, and the reason we build the test set from your field.</p></details>
+<details><summary>How many questions do you test on? Isn't that few?</summary><p>About 1,300 labelled claims: 25 open, 146 real datasheets, 101 closed exam, 390 red team. Big public benchmarks are larger but have leaked into training data. For a pilot we build 200 to 500 claims from your field, thresholds written before the run.</p></details>
+</div>
+<div class="fcat"><span class="lbl">Technical</span>
+<details><summary>Which models do you support?</summary><p>Open-weight models: Llama, OLMo, Qwen and similar. Tested at 7 to 8B. Closed API models can be checked, not retrained.</p></details>
+<details><summary>What do we get back?</summary><p>The same model with the discipline trained into its weights, plus a before and after report scored by code.</p></details>
+<details><summary>Will it be slower?</summary><p>No. Same model, same speed, nothing to install or maintain.</p></details>
+<details><summary>How long does it take?</summary><p>A check takes hours. Training and the report take one to two weeks, depending on your data.</p></details>
+</div>
+<div class="fcat"><span class="lbl">Data and money</span>
+<details><summary>Does our data leave our hands?</summary><p>We can work on your hardware or in your cloud. Your data and weights are never published.</p></details>
+<details><summary>How much does it cost?</summary><p>An independent audit of one model costs from $15,000 on the market. Your first check: $0. After that, priced by volume.</p></details>
+<details><summary>What if we don't like the result?</summary><p>The first check is free. You risk nothing.</p></details>
+</div>
 </div>
 </section>
 
